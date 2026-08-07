@@ -1,0 +1,24 @@
+{
+  "name": "telegram-auction-mvp-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP: Telegram user bot + admin bot + backend API + Telegram Mini App",
+  "workspaces": [
+    "backend",
+    "user-bot",
+    "admin-bot",
+    "mini-app"],
+  "scripts": {
+    "dev": "concurrently -n backend,mini-app -c auto \"npm run dev -w backend\" \"npm run dev -w mini-app\"",
+    "dev:backend": "npm run dev -w backend",
+    "dev:mini-app": "npm run dev -w mini-app",
+    "dev:user-bot": "npm run dev -w user-bot",
+    "dev:admin-bot": "npm run dev -w admin-bot",
+    "dev:bots": "concurrently -n user-bot,admin-bot -c auto \"npm run dev -w user-bot\" \"npm run dev -w admin-bot\"",
+    "build": "npm run build -w mini-app"},
+  "devDependencies": {
+    "concurrently": "^9.1.2"},
+  "engines": {
+    "node": ">=20.0.0"},
+  "allowScripts": {
+    "esbuild@0.25.12": true}}
